@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piece</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/gallery.css"></head>
+<body><div class="wrap piece" id="root"><p class="tag">Loading…</p></div>
+<script>
+const id = new URLSearchParams(location.search).get('id');
+fetch('data/works.json').then(r=>r.json()).then(({site,works})=>{
+  const w = works.find(x=>x.id===id);
+  if(!w){root.innerHTML='<a class="back" href="index.html">← Back</a><p>Piece not found.</p>';return;}
+  document.title = `${w.title} — ${site.title}`;
+  const meta = [w.year, w.materials, w.size].filter(Boolean).join(' · ');
+  root.innerHTML = `<a class="back" href="index.html">← All works</a>
+    <img src="${w.image}" alt="${w.title}">
+    <h1 style="margin-top:16px">${w.title}</h1>
+    <p class="meta">${w.artist}${meta ? ' · ' + meta : ''}</p>
+    ${w.story ? `<p class="story">${w.story}</p>` : ''}
+    ${w.helped_by ? `<p class="meta">With help from ${w.helped_by}</p>` : ''}
+    <p class="foot"><a href="${site.shop_url}" target="_blank" rel="noopener">${site.shop_text}</a></p>`;
+});
+</script></body></html>

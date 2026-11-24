@@ -1,0 +1,15 @@
+{
+  "site": {
+    "title": "[Site name]",
+    "tagline": "Original paintings by [Artist name]",
+    "artist": "[Artist name]",
+    "shop_url": "https://www.ebay.com/usr/parfonova",
+    "shop_text": "More works in the eBay shop"
+  },
+  "works": [
+    {"id":"piece-01","title":"Title of piece 1","year":"","materials":"oil on canvas","size":"","image":"images/placeholder-1.svg","story":"A few sentences about this piece: what inspired it, who it was made for.","artist":"[Artist name]","helped_by":""},
+    {"id":"piece-02","title":"Title of piece 2","year":"","materials":"watercolor","size":"","image":"images/placeholder-2.svg","story":"","artist":"[Artist name]","helped_by":""},
+    {"id":"piece-03","title":"Title of piece 3","year":"","materials":"","size":"","image":"images/placeholder-3.svg","story":"","artist":"[Artist name]","helped_by":""},
+    {"id":"piece-04","title":"Title of piece 4","year":"","materials":"","size":"","image":"images/placeholder-4.svg","story":"","artist":"[Artist name]","helped_by":""}
+  ]
+}
